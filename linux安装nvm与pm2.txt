@@ -1,0 +1,45 @@
+一、安装必要包
+
+1、安装nvm，cd /usr/local
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+脚本会自动把 nvm 克隆到 ~/.nvm
+2、让nvm 生效
+source ~/.bashrc
+3、验证安装
+command -v nvm，  输出nvm 代表成功
+4、安装指定node
+nvm install 22.12.0
+nvm use 22.12.0
+node -v 验证
+如果版本不兼容：
+下载兼容node版本
+wget https://unofficial-builds.nodejs.org/download/release/v22.12.0/node-v22.12.0-linux-x64-glibc-217.tar.gz
+解压覆盖node
+tar -xzf node-v22.12.0-linux-x64-glibc-217.tar.gz -C ~/.nvm/versions/node/v22.12.0/ --strip-components=1
+验证安装
+node -v
+5、安装pm2
+npm install pm2@latest -g
+验证安装
+pm2 -v
+
+二、部署
+查看端口占用：
+ss -lntp | grep :8080
+1、进入包
+npm ci
+2、配置环境变量
+export PORT=3001
+export NODE_ENV=production
+3、启动pm2
+pm2 start src/server.js --name wrl-server
+4、开机自启
+pm2 save
+pm2 startup
+再执行下面：（下面命令由上面的pm2 startup输出）
+sudo env PATH=$PATH:/home/opser/.nvm/versions/node/v22.12.0/bin /home/opser/.nvm/versions/node/v22.12.0/lib/node_modules/pm2/bin/pm2 startup systemd -u opser --hp /home/opser
+5、更新代码
+pm2 restart wrl-server
+6、更新package.json
+npm ci 
+pm2 restart wrl-server

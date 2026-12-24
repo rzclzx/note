@@ -24,7 +24,7 @@ npx eslint --fix src/**/*.js
 	@更改：git remote set-url origin http://aaa/john/git_test.git
 
 查看代码行数
-cloc --exclude-dir=node_modules,public,dist src
+./cloc --exclude-dir=node_modules,public,dist,build src
 
 一、分支..........................................
 
